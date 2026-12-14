@@ -39,11 +39,11 @@ import {
   useActiveJobs,
   useConversationsInfiniteQuery,
 } from '~/data-provider';
+import { clearMessagesCache, cn, rowActionClasses, withBasePath } from '~/utils';
 import ProjectCreateDialog from '~/components/Projects/ProjectCreateDialog';
 import ProjectDeleteDialog from '~/components/Projects/ProjectDeleteDialog';
 import ProjectEditDialog from '~/components/Projects/ProjectEditDialog';
 import { useLocalize, useLocalStorage, useNewConvo } from '~/hooks';
-import { clearMessagesCache, cn, rowActionClasses } from '~/utils';
 import { Collapse } from '~/components/ui';
 import Convo from './Convo';
 import store from '~/store';
@@ -339,7 +339,7 @@ const ProjectItem = memo(
               description={localize('com_ui_new_chat_in_project', { name: project.name })}
               render={
                 <a
-                  href={projectChatPath}
+                  href={withBasePath(projectChatPath)}
                   aria-label={localize('com_ui_new_chat_in_project', { name: project.name })}
                   className={rowActionClasses({ visible: isMenuOpen })}
                   onClick={startChat}

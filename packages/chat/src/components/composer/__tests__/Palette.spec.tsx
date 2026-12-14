@@ -2,6 +2,7 @@
  * @jest-environment jsdom
  */
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { TFile } from 'librechat-data-provider';
 import type { PaletteEntryView, PaletteSources } from '../../../react/palette';
 import type { ComposerHost } from '../../../react/input';
 import type { ComposerPaletteProps } from '../Palette';
@@ -9,6 +10,11 @@ import { emptyPaletteSources } from '../../../react/palette';
 import { ComposerHostProvider } from '../../../react/input';
 import { NO_HOST_BINDINGS } from '../../../core/shortcuts';
 import ComposerPalette from '../Palette';
+
+jest.mock('librechat-data-provider', () => ({
+  ...jest.requireActual('librechat-data-provider'),
+  apiBaseUrl: () => '/sub',
+}));
 
 /**
  * Keyboard and list contract of the package palette. The app host supplies real rows; here the
@@ -267,5 +273,17 @@ describe('ComposerPalette', () => {
         screen.getByRole('button', { name: 'com_ui_composer_show_all_label' }),
       ).toBeInTheDocument();
     });
+  });
+
+  it('prefixes the stored image path of the file thumbnail with the base path', () => {
+    const file = {
+      file_id: 'f1',
+      filename: 'a.png',
+      filepath: '/images/u1/a.png',
+      type: 'image/png',
+    } as TFile;
+    renderPalette({}, hostWith({ ...sources, recentFiles: [file] }));
+
+    expect(document.querySelector('img')).toHaveAttribute('src', '/sub/images/u1/a.png');
   });
 });

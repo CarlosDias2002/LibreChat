@@ -70,6 +70,7 @@ jest.mock('~/hooks/Conversations/useNewChat', () => ({
 jest.mock('~/utils', () => ({
   clearMessagesCache: (...args: unknown[]) => mockClearMessagesCache(...args),
   cn: (...classes: unknown[]) => classes.filter(Boolean).join(' '),
+  withBasePath: (path: string) => path,
 }));
 
 jest.mock('~/components/Chat/Menus/OpenSidebar', () => ({

@@ -62,6 +62,7 @@ jest.mock('~/utils', () => ({
   isConversationUnseen: () => false,
   setDocumentTitle: (...args: unknown[]) => mockSetDocumentTitle(...args),
   hasRealTitle: (title: string) => !!title && title !== 'New Chat',
+  withBasePath: (path: string) => path,
 }));
 
 jest.mock('../ConvoOptions', () => ({

@@ -1,8 +1,8 @@
 import { TooltipAnchor, NewChatIcon, Button } from '@librechat/client';
 import { useShortcutAriaKey, useShortcutHint } from '~/hooks/useKeyboardShortcuts';
 import useNewChat from '~/hooks/Conversations/useNewChat';
+import { cn, withBasePath } from '~/utils';
 import { useLocalize } from '~/hooks';
-import { cn } from '~/utils';
 
 /**
  * Header entry point for starting a new conversation. Renders as an anchor so
@@ -26,7 +26,7 @@ export default function NewChat({ className }: { className?: string }) {
           className={cn('size-9 shrink-0', className)}
         >
           <a
-            href="/c/new"
+            href={withBasePath('/c/new')}
             data-testid="header-new-chat-button"
             aria-label={localize('com_ui_new_chat')}
             aria-keyshortcuts={ariaKey}

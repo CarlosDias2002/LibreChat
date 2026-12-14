@@ -4,6 +4,7 @@ import { FileSources } from 'librechat-data-provider';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { cn, Button, useLocalize } from '@librechat/client';
 import ProgressCircle from './ProgressCircle';
+import { toImageSrc } from './imageSrc';
 import SourceIcon from './SourceIcon';
 
 const ImagePreview = ({
@@ -76,7 +77,7 @@ const ImagePreview = ({
     return () => document.removeEventListener('keydown', onKey);
   }, [isModalOpen, handleOpenChange]);
 
-  const imageUrl = imageBase64 ?? url ?? '';
+  const imageUrl = imageBase64 ?? toImageSrc(url ?? '');
 
   if (imageUrl.length === 0) {
     return null;

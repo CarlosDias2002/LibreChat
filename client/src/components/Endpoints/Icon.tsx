@@ -1,8 +1,10 @@
 import React, { memo } from 'react';
 import { useRecoilValue } from 'recoil';
+import { apiBaseUrl } from 'librechat-data-provider';
 import { UserIcon, useAvatar, pxToRem } from '@librechat/client';
 import type { IconProps } from '~/common';
 import MessageEndpointIcon from './MessageEndpointIcon';
+import { toAbsoluteFilePath } from '~/utils/media';
 import { useLocalize } from '~/hooks';
 import { cn } from '~/utils';
 import store from '~/store';
@@ -77,7 +79,7 @@ const UserAvatar = memo(
         {resolved.type === 'image' ? (
           <img
             className="rounded-full"
-            src={resolved.src}
+            src={toAbsoluteFilePath(resolved.src, apiBaseUrl())}
             alt="avatar"
             onError={() => setResolved(markAvatarFailed(userId, resolved.src))}
           />

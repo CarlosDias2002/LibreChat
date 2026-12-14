@@ -35,6 +35,7 @@ import { useComposerHost } from '../../react/input';
 import useReducedMotion from '../../react/motion';
 import useElementSize from '../../react/size';
 import FilePreview from './files/FilePreview';
+import { toImageSrc } from './files/imageSrc';
 import { getFileType } from './files/kinds';
 
 const HEADER_HEIGHT = 26;
@@ -1008,7 +1009,7 @@ function Palette({
                         the previous file's failed load. */}
                     <img
                       key={file.filepath}
-                      src={file.filepath}
+                      src={toImageSrc(file.filepath)}
                       alt=""
                       className="h-full w-full object-cover"
                       onError={(event) => {
