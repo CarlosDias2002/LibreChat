@@ -1,9 +1,11 @@
 import React, { useMemo } from 'react';
 import { Feather } from 'lucide-react';
+import { apiBaseUrl } from 'librechat-data-provider';
 import { Sparkles, AssistantIcon, ProviderIcon } from '@librechat/client';
 import type * as t from 'librechat-data-provider';
 import ConvoIconURL from '~/components/Endpoints/ConvoIconURL';
 import { cn, getEntity, getIconEndpoint } from '~/utils';
+import { toAbsoluteFilePath } from '~/utils/media';
 import { useProviderIcon } from '~/hooks/Endpoint';
 import { isImageURL } from '~/utils/icons';
 
@@ -25,7 +27,13 @@ function AgentAvatar({
 }) {
   if (agentName && avatar) {
     return (
-      <img src={avatar} className={entityAvatarClassName} alt={agentName} width="80" height="80" />
+      <img
+        src={toAbsoluteFilePath(avatar, apiBaseUrl())}
+        className={entityAvatarClassName}
+        alt={agentName}
+        width="80"
+        height="80"
+      />
     );
   }
 

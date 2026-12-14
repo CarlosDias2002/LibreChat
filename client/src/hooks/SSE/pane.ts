@@ -1,7 +1,7 @@
 import { useMemo, useCallback } from 'react';
 import { v4 } from 'uuid';
 import { useStore, useSetAtom } from 'jotai';
-import { Constants } from 'librechat-data-provider';
+import { Constants, apiBaseUrl } from 'librechat-data-provider';
 import { isStoppedRun, resolveDetachedRunEnd } from '@librechat/chat';
 import {
   abortScrollFamily,
@@ -42,15 +42,16 @@ const clearMatchingDrainAfterAbort = (
     ? false
     : armed;
 
-const replaceNewConversationUrl = (conversationId: string) => {
-  if (window.location.pathname !== `/c/${Constants.NEW_CONVO}`) {
+export const replaceNewConversationUrl = (conversationId: string) => {
+  const base = apiBaseUrl();
+  if (window.location.pathname !== `${base}/c/${Constants.NEW_CONVO}`) {
     return;
   }
 
   window.history.replaceState(
     window.history.state,
     '',
-    `/c/${conversationId}${window.location.search}`,
+    `${base}/c/${conversationId}${window.location.search}`,
   );
 };
 

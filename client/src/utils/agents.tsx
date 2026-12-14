@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { Feather } from 'lucide-react';
 import { Skeleton } from '@librechat/client';
+import { apiBaseUrl } from 'librechat-data-provider';
 import type t from 'librechat-data-provider';
+import { toAbsoluteFilePath } from '~/utils/media';
 
 export { resolveAgentTarget } from '@librechat/chat';
 
@@ -44,7 +46,7 @@ const LazyAgentAvatar = ({
   return (
     <>
       <img
-        src={url}
+        src={toAbsoluteFilePath(url, apiBaseUrl())}
         alt={alt}
         className={`${imgClass} transition-opacity duration-150 motion-reduce:transition-none ${status === 'loaded' ? 'opacity-100' : 'opacity-0'}`}
         loading="lazy"

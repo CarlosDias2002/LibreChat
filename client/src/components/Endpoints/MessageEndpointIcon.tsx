@@ -1,9 +1,10 @@
 import { memo } from 'react';
 import { Feather } from 'lucide-react';
-import { EModelEndpoint, isAssistantsEndpoint } from 'librechat-data-provider';
 import { pxToRem, AssistantIcon, TooltipAnchor, ProviderAvatar } from '@librechat/client';
+import { EModelEndpoint, apiBaseUrl, isAssistantsEndpoint } from 'librechat-data-provider';
 import type { IconProps } from '~/common';
 import { useProviderIcon } from '~/hooks/Endpoint';
+import { toAbsoluteFilePath } from '~/utils/media';
 import { cn } from '~/utils';
 
 const MessageEndpointIcon: React.FC<IconProps> = (props) => {
@@ -61,7 +62,7 @@ const MessageEndpointIcon: React.FC<IconProps> = (props) => {
         >
           <img
             className="avatar-stroke h-full w-full object-cover"
-            src={iconURL}
+            src={toAbsoluteFilePath(iconURL, apiBaseUrl())}
             alt={agentName}
             style={{ height: '80', width: '80' }}
           />

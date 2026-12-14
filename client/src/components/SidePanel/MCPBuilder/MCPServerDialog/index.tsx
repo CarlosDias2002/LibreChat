@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Copy, CopyCheck } from 'lucide';
 import {
   SystemRoles,
+  apiBaseUrl,
   Permissions,
   ResourceType,
   PermissionBits,
@@ -104,7 +105,7 @@ export default function MCPServerDialog({
     !permissionsLoading;
 
   const redirectUri = createdServerId
-    ? `${window.location.origin}/api/mcp/${createdServerId}/oauth/callback`
+    ? `${window.location.origin}${apiBaseUrl()}/api/mcp/${createdServerId}/oauth/callback`
     : '';
 
   const copyLink = useCopyToClipboard({ text: redirectUri });

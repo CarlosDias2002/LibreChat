@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useCallback } from 'react';
+import { apiBaseUrl } from 'librechat-data-provider';
 import type { TUser } from 'librechat-data-provider';
 import { Skeleton } from './Skeleton';
 import { useAvatar } from '~/hooks';
@@ -36,7 +37,10 @@ const Avatar: React.FC<AvatarProps> = ({
 
   const imageSrc = useMemo(() => {
     if (!avatarSeed || imageError) return '';
-    return (user?.avatar ?? '') || avatarSrc || '';
+    const src = (user?.avatar ?? '') || avatarSrc || '';
+    const base = apiBaseUrl();
+    // Local storage returns root-relative paths, which 404 under a deployment path prefix.
+    return base && src.startsWith('/images/') ? `${base}${src}` : src;
   }, [user?.avatar, avatarSrc, avatarSeed, imageError]);
 
   const handleImageLoad = useCallback(() => {
